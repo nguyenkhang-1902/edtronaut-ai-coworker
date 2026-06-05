@@ -3,6 +3,9 @@ from typing import Dict, Any, List, Tuple
 from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
+from dotenv import load_dotenv
+load_dotenv()
+
 
 class SessionState(BaseModel):
     session_id: str = Field(description="Định danh phiên học của học viên")
@@ -23,7 +26,7 @@ class AgentResponseSchema(BaseModel):
 class GeminiNPCAgent:
     def __init__(self, persona_id: str):
         self.persona_id = persona_id
-        self.client = genai.Client(api_key="AQ.Ab8RN6LpCt1mYuiMlVQRYn50MpoLyv5cHVQl54ihXcvjk0p8FQ")
+        self.client = genai.Client(api_key="xxxxxxxxxxxxxxx")
        
         self.base_system_prompt = (
             "Bạn là Giám đốc Nhân sự (CHRO) của Tập đoàn Gucci. Văn phong chuyên nghiệp, quyết đoán, luôn lắng nghe.\n"
